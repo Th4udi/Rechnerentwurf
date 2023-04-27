@@ -209,6 +209,8 @@ void Error_Handler(void);
 #define LED2_GPIO_Port GPIOE
 
 /* USER CODE BEGIN Private defines */
+#define RX_BUFFER_SIZE 15 // AT+LEDx_ein = 11 byte (+ 2 for /0 (and 2 for /n)?) --> 11...15byte
+#define COMMAND_LENGTH 3  // define the length of the command word ein/aus = 3 characters long
 
 /* USER CODE END Private defines */
 

@@ -9,8 +9,12 @@ RM := rm -rf
 
 # All of the sources participating in the build are defined here
 -include sources.mk
--include Startup/subdir.mk
--include Src/subdir.mk
+-include USB_HOST/Target/subdir.mk
+-include USB_HOST/App/subdir.mk
+-include Middlewares/ST/STM32_USB_Host_Library/Core/Src/subdir.mk
+-include Middlewares/ST/STM32_USB_Host_Library/Class/CDC/Src/subdir.mk
+-include Drivers/STM32F4xx_HAL_Driver/Src/subdir.mk
+-include Core/Src/subdir.mk
 -include objects.mk
 
 ifneq ($(MAKECMDGOALS),clean)
@@ -33,34 +37,34 @@ $(wildcard ../makefile.init) \
 $(wildcard ../makefile.targets) \
 
 
-BUILD_ARTIFACT_NAME := Rechnerentwicklung
+BUILD_ARTIFACT_NAME := Rechnerentwurf
 BUILD_ARTIFACT_EXTENSION := elf
 BUILD_ARTIFACT_PREFIX :=
 BUILD_ARTIFACT := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)$(if $(BUILD_ARTIFACT_EXTENSION),.$(BUILD_ARTIFACT_EXTENSION),)
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXECUTABLES += \
-Rechnerentwicklung.elf \
+Rechnerentwurf.elf \
 
 MAP_FILES += \
-Rechnerentwicklung.map \
+Rechnerentwurf.map \
 
 SIZE_OUTPUT += \
 default.size.stdout \
 
 OBJDUMP_LIST += \
-Rechnerentwicklung.list \
+Rechnerentwurf.list \
 
 
 # All Target
 all: main-build
 
 # Main-build Target
-main-build: Rechnerentwicklung.elf secondary-outputs
+main-build: Rechnerentwurf.elf secondary-outputs
 
 # Tool invocations
-Rechnerentwicklung.elf Rechnerentwicklung.map: $(OBJS) $(USER_OBJS) C:\Users\Basti\STM32CubeIDE\workspace_1.12.0\Rechnerentwicklung\STM32F412ZGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "Rechnerentwicklung.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Basti\STM32CubeIDE\workspace_1.12.0\Rechnerentwicklung\STM32F412ZGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Rechnerentwicklung.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Rechnerentwurf.elf Rechnerentwurf.map: $(OBJS) $(USER_OBJS) C:\Users\Basti\STM32CubeIDE\workspace_1.12.0\Rechnerentwurf\STM32F412ZGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "Rechnerentwurf.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Basti\STM32CubeIDE\workspace_1.12.0\Rechnerentwurf\STM32F412ZGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Rechnerentwurf.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
@@ -69,14 +73,14 @@ default.size.stdout: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
 	@echo 'Finished building: $@'
 	@echo ' '
 
-Rechnerentwicklung.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "Rechnerentwicklung.list"
+Rechnerentwurf.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "Rechnerentwurf.list"
 	@echo 'Finished building: $@'
 	@echo ' '
 
 # Other Targets
 clean:
-	-$(RM) Rechnerentwicklung.elf Rechnerentwicklung.list Rechnerentwicklung.map default.size.stdout
+	-$(RM) Rechnerentwurf.elf Rechnerentwurf.list Rechnerentwurf.map default.size.stdout
 	-@echo ' '
 
 secondary-outputs: $(SIZE_OUTPUT) $(OBJDUMP_LIST)
