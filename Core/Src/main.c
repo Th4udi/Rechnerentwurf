@@ -21,6 +21,8 @@
 #include "usb_host.h"
 
 /* Private includes ----------------------------------------------------------*/
+#include <string.h> //
+#include <stdio.h>
 /* USER CODE BEGIN Includes */
 
 /* USER CODE END Includes */
@@ -92,6 +94,11 @@ int main(void)
   HAL_Init();
 
   /* USER CODE BEGIN Init */
+  uint8_t rx_buffer[RX_BUFFER_SIZE];	//declare buffer variable
+  int led_num = 0;
+  char command[COMMAND_LENGTH]={0};
+
+
 
   /* USER CODE END Init */
 
@@ -120,25 +127,51 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    HAL_GPIO_WritePin(LED1_GPIO_PORT, LED1_Pin, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(LED2_GPIO_PORT, LED2_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED3_GPIO_PORT, LED3_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED4_GPIO_PORT, LED4_Pin, GPIO_PIN_SET);
 
-    HAL_GPIO_WritePin(LED1_GPIO_PORT, LED1_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED2_GPIO_PORT, LED2_Pin, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(LED3_GPIO_PORT, LED3_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED4_GPIO_PORT, LED4_Pin, GPIO_PIN_SET);
+    HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, HAL_MAX_DELAY);
+    sscanf((char*)rx_buffer, "AT+LED%d %s", &led_num, command);
 
-    HAL_GPIO_WritePin(LED1_GPIO_PORT, LED1_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED2_GPIO_PORT, LED2_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED3_GPIO_PORT, LED3_Pin, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(LED4_GPIO_PORT, LED4_Pin, GPIO_PIN_SET);
+    if(strcmp(command, "ein") == 0){
+    	switch (led_num){
+    		case 1:
+    			HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
+    	    	break;
+    	    case 2:
+    	    	HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET);
+    	    	break;
+    	    case 3:
+    	    	HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, GPIO_PIN_SET);
+    	    	break;
+    	    case 4:
+    	    	HAL_GPIO_WritePin(LED4_GPIO_Port, LED4_Pin, GPIO_PIN_SET);
+    	    	break;
+    	    default:
+    	    	break;
+    	}
+    }
+    else if(strcmp(command, "aus") == 0){
+    	switch (led_num){
+    		case 1:
+    			HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
+    	    	break;
+    	    case 2:
+    	    	HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);
+    	    	break;
+    	    case 3:
+    	    	HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, GPIO_PIN_RESET);
+    	    	break;
+    	    case 4:
+    	    	HAL_GPIO_WritePin(LED4_GPIO_Port, LED4_Pin, GPIO_PIN_RESET);
+    	    	break;
+    	    default:
+    	    	break;
+    	}
+    }
 
-    HAL_GPIO_WritePin(LED1_GPIO_PORT, LED1_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED2_GPIO_PORT, LED2_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED3_GPIO_PORT, LED3_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED4_GPIO_PORT, LED4_Pin, GPIO_PIN_RESET);
+
+
+
+
 
     /* USER CODE BEGIN 3 */
   }
