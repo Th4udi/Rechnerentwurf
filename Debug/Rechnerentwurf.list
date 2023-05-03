@@ -37,13 +37,13 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  16 .debug_macro  00024202  00000000  00000000  000411e0  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   0001c0b0  00000000  00000000  000653e2  2**0
+ 17 .debug_line   0001c0ae  00000000  00000000  000653e2  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    000c8487  00000000  00000000  00081492  2**0
+ 18 .debug_str    000c8487  00000000  00000000  00081490  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000050  00000000  00000000  00149919  2**0
+ 19 .comment      00000050  00000000  00000000  00149917  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00005634  00000000  00000000  0014996c  2**2
+ 20 .debug_frame  00005634  00000000  00000000  00149968  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -385,7 +385,7 @@ void clear_RX_buffer(uint8_t *p_rx_buffer) {
  8000532:	3301      	adds	r3, #1
  8000534:	60fb      	str	r3, [r7, #12]
  8000536:	68fb      	ldr	r3, [r7, #12]
- 8000538:	2b0e      	cmp	r3, #14
+ 8000538:	2b0a      	cmp	r3, #10
  800053a:	ddf4      	ble.n	8000526 <clear_RX_buffer+0xe>
 	}
 }
@@ -419,7 +419,7 @@ int main(void)
 	uint8_t rx_buffer[RX_BUFFER_SIZE];
 	char LED_NUMBER_RANGE[] = "LED number is out of range!";
  8000556:	4b87      	ldr	r3, [pc, #540]	; (8000774 <main+0x228>)
- 8000558:	f107 0444 	add.w	r4, r7, #68	; 0x44
+ 8000558:	f107 0448 	add.w	r4, r7, #72	; 0x48
  800055c:	461d      	mov	r5, r3
  800055e:	cd0f      	ldmia	r5!, {r0, r1, r2, r3}
  8000560:	c40f      	stmia	r4!, {r0, r1, r2, r3}
@@ -427,7 +427,7 @@ int main(void)
  8000566:	e884 0007 	stmia.w	r4, {r0, r1, r2}
 	char MESSAGE_BEGIN[] = "message begin is not 'AT+LED'";
  800056a:	4b83      	ldr	r3, [pc, #524]	; (8000778 <main+0x22c>)
- 800056c:	f107 0424 	add.w	r4, r7, #36	; 0x24
+ 800056c:	f107 0428 	add.w	r4, r7, #40	; 0x28
  8000570:	461d      	mov	r5, r3
  8000572:	cd0f      	ldmia	r5!, {r0, r1, r2, r3}
  8000574:	c40f      	stmia	r4!, {r0, r1, r2, r3}
@@ -436,7 +436,7 @@ int main(void)
  800057c:	8023      	strh	r3, [r4, #0]
 	char MESSAGE_END[] = "message end is not 'ein' or 'aus'";
  800057e:	4b7f      	ldr	r3, [pc, #508]	; (800077c <main+0x230>)
- 8000580:	463c      	mov	r4, r7
+ 8000580:	1d3c      	adds	r4, r7, #4
  8000582:	461d      	mov	r5, r3
  8000584:	cd0f      	ldmia	r5!, {r0, r1, r2, r3}
  8000586:	c40f      	stmia	r4!, {r0, r1, r2, r3}
@@ -472,49 +472,49 @@ int main(void)
  80005ac:	f000 fa16 	bl	80009dc <MX_USART2_UART_Init>
   MX_USB_HOST_Init();
  80005b0:	f007 fb86 	bl	8007cc0 <MX_USB_HOST_Init>
+
+  /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  while (1) {
-
-	  		HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, HAL_MAX_DELAY);
- 80005b4:	f107 0160 	add.w	r1, r7, #96	; 0x60
+	 	  	HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, HAL_MAX_DELAY);
+ 80005b4:	f107 0164 	add.w	r1, r7, #100	; 0x64
  80005b8:	f04f 33ff 	mov.w	r3, #4294967295
- 80005bc:	220f      	movs	r2, #15
+ 80005bc:	220b      	movs	r2, #11
  80005be:	4870      	ldr	r0, [pc, #448]	; (8000780 <main+0x234>)
  80005c0:	f004 fecd 	bl	800535e <HAL_UART_Receive>
 
 	  		if (rx_buffer[0] == 'A' && rx_buffer[1] == 'T' && rx_buffer[2] == '+' && rx_buffer[3] == 'L' && rx_buffer[4] == 'E' && rx_buffer[5] == 'D') {
- 80005c4:	f897 3060 	ldrb.w	r3, [r7, #96]	; 0x60
+ 80005c4:	f897 3064 	ldrb.w	r3, [r7, #100]	; 0x64
  80005c8:	2b41      	cmp	r3, #65	; 0x41
  80005ca:	f040 80bf 	bne.w	800074c <main+0x200>
- 80005ce:	f897 3061 	ldrb.w	r3, [r7, #97]	; 0x61
+ 80005ce:	f897 3065 	ldrb.w	r3, [r7, #101]	; 0x65
  80005d2:	2b54      	cmp	r3, #84	; 0x54
  80005d4:	f040 80ba 	bne.w	800074c <main+0x200>
- 80005d8:	f897 3062 	ldrb.w	r3, [r7, #98]	; 0x62
+ 80005d8:	f897 3066 	ldrb.w	r3, [r7, #102]	; 0x66
  80005dc:	2b2b      	cmp	r3, #43	; 0x2b
  80005de:	f040 80b5 	bne.w	800074c <main+0x200>
- 80005e2:	f897 3063 	ldrb.w	r3, [r7, #99]	; 0x63
+ 80005e2:	f897 3067 	ldrb.w	r3, [r7, #103]	; 0x67
  80005e6:	2b4c      	cmp	r3, #76	; 0x4c
  80005e8:	f040 80b0 	bne.w	800074c <main+0x200>
- 80005ec:	f897 3064 	ldrb.w	r3, [r7, #100]	; 0x64
+ 80005ec:	f897 3068 	ldrb.w	r3, [r7, #104]	; 0x68
  80005f0:	2b45      	cmp	r3, #69	; 0x45
  80005f2:	f040 80ab 	bne.w	800074c <main+0x200>
- 80005f6:	f897 3065 	ldrb.w	r3, [r7, #101]	; 0x65
+ 80005f6:	f897 3069 	ldrb.w	r3, [r7, #105]	; 0x69
  80005fa:	2b44      	cmp	r3, #68	; 0x44
  80005fc:	f040 80a6 	bne.w	800074c <main+0x200>
 	  			if (rx_buffer[8] == 'e' && rx_buffer[9] == 'i' && rx_buffer[10] == 'n') {
- 8000600:	f897 3068 	ldrb.w	r3, [r7, #104]	; 0x68
+ 8000600:	f897 306c 	ldrb.w	r3, [r7, #108]	; 0x6c
  8000604:	2b65      	cmp	r3, #101	; 0x65
  8000606:	d144      	bne.n	8000692 <main+0x146>
- 8000608:	f897 3069 	ldrb.w	r3, [r7, #105]	; 0x69
+ 8000608:	f897 306d 	ldrb.w	r3, [r7, #109]	; 0x6d
  800060c:	2b69      	cmp	r3, #105	; 0x69
  800060e:	d140      	bne.n	8000692 <main+0x146>
- 8000610:	f897 306a 	ldrb.w	r3, [r7, #106]	; 0x6a
+ 8000610:	f897 306e 	ldrb.w	r3, [r7, #110]	; 0x6e
  8000614:	2b6e      	cmp	r3, #110	; 0x6e
  8000616:	d13c      	bne.n	8000692 <main+0x146>
 	  				switch (rx_buffer[6]) {
- 8000618:	f897 3066 	ldrb.w	r3, [r7, #102]	; 0x66
+ 8000618:	f897 306a 	ldrb.w	r3, [r7, #106]	; 0x6a
  800061c:	3b31      	subs	r3, #49	; 0x31
  800061e:	2b03      	cmp	r3, #3
  8000620:	d822      	bhi.n	8000668 <main+0x11c>
@@ -558,16 +558,16 @@ int main(void)
  8000666:	e013      	b.n	8000690 <main+0x144>
 	  				default:
 	  					clear_RX_buffer(rx_buffer);																			// RX enthält nicht 1...4 --> clear buffer
- 8000668:	f107 0360 	add.w	r3, r7, #96	; 0x60
+ 8000668:	f107 0364 	add.w	r3, r7, #100	; 0x64
  800066c:	4618      	mov	r0, r3
  800066e:	f7ff ff53 	bl	8000518 <clear_RX_buffer>
 	  					HAL_UART_Transmit(&huart2, (uint8_t*)LED_NUMBER_RANGE, strlen(LED_NUMBER_RANGE), HAL_MAX_DELAY);
- 8000672:	f107 0344 	add.w	r3, r7, #68	; 0x44
+ 8000672:	f107 0348 	add.w	r3, r7, #72	; 0x48
  8000676:	4618      	mov	r0, r3
  8000678:	f7ff fdc4 	bl	8000204 <strlen>
  800067c:	4603      	mov	r3, r0
  800067e:	b29a      	uxth	r2, r3
- 8000680:	f107 0144 	add.w	r1, r7, #68	; 0x44
+ 8000680:	f107 0148 	add.w	r1, r7, #72	; 0x48
  8000684:	f04f 33ff 	mov.w	r3, #4294967295
  8000688:	483d      	ldr	r0, [pc, #244]	; (8000780 <main+0x234>)
  800068a:	f004 fdd6 	bl	800523a <HAL_UART_Transmit>
@@ -577,17 +577,17 @@ int main(void)
  8000690:	e05b      	b.n	800074a <main+0x1fe>
 	  				}
 	  			} else if (rx_buffer[8] == 'a' && rx_buffer[9] == 'u' && rx_buffer[10] && 's') {
- 8000692:	f897 3068 	ldrb.w	r3, [r7, #104]	; 0x68
+ 8000692:	f897 306c 	ldrb.w	r3, [r7, #108]	; 0x6c
  8000696:	2b61      	cmp	r3, #97	; 0x61
  8000698:	d145      	bne.n	8000726 <main+0x1da>
- 800069a:	f897 3069 	ldrb.w	r3, [r7, #105]	; 0x69
+ 800069a:	f897 306d 	ldrb.w	r3, [r7, #109]	; 0x6d
  800069e:	2b75      	cmp	r3, #117	; 0x75
  80006a0:	d141      	bne.n	8000726 <main+0x1da>
- 80006a2:	f897 306a 	ldrb.w	r3, [r7, #106]	; 0x6a
+ 80006a2:	f897 306e 	ldrb.w	r3, [r7, #110]	; 0x6e
  80006a6:	2b00      	cmp	r3, #0
  80006a8:	d03d      	beq.n	8000726 <main+0x1da>
 	  				switch (rx_buffer[6]) {
- 80006aa:	f897 3066 	ldrb.w	r3, [r7, #102]	; 0x66
+ 80006aa:	f897 306a 	ldrb.w	r3, [r7, #106]	; 0x6a
  80006ae:	3b31      	subs	r3, #49	; 0x31
  80006b0:	2b03      	cmp	r3, #3
  80006b2:	d823      	bhi.n	80006fc <main+0x1b0>
@@ -632,16 +632,16 @@ int main(void)
  80006fa:	e013      	b.n	8000724 <main+0x1d8>
 	  				default:
 	  					clear_RX_buffer(rx_buffer);																			// RX enthält nicht 1...4 --> clear buffer
- 80006fc:	f107 0360 	add.w	r3, r7, #96	; 0x60
+ 80006fc:	f107 0364 	add.w	r3, r7, #100	; 0x64
  8000700:	4618      	mov	r0, r3
  8000702:	f7ff ff09 	bl	8000518 <clear_RX_buffer>
 	  					HAL_UART_Transmit(&huart2, (uint8_t*)LED_NUMBER_RANGE, strlen(LED_NUMBER_RANGE), HAL_MAX_DELAY);
- 8000706:	f107 0344 	add.w	r3, r7, #68	; 0x44
+ 8000706:	f107 0348 	add.w	r3, r7, #72	; 0x48
  800070a:	4618      	mov	r0, r3
  800070c:	f7ff fd7a 	bl	8000204 <strlen>
  8000710:	4603      	mov	r3, r0
  8000712:	b29a      	uxth	r2, r3
- 8000714:	f107 0144 	add.w	r1, r7, #68	; 0x44
+ 8000714:	f107 0148 	add.w	r1, r7, #72	; 0x48
  8000718:	f04f 33ff 	mov.w	r3, #4294967295
  800071c:	4818      	ldr	r0, [pc, #96]	; (8000780 <main+0x234>)
  800071e:	f004 fd8c 	bl	800523a <HAL_UART_Transmit>
@@ -653,16 +653,16 @@ int main(void)
 	  			}
 	  			else{																										// weder "ein" noch "aus" --> clear buffer
 	  				clear_RX_buffer(rx_buffer);
- 8000726:	f107 0360 	add.w	r3, r7, #96	; 0x60
+ 8000726:	f107 0364 	add.w	r3, r7, #100	; 0x64
  800072a:	4618      	mov	r0, r3
  800072c:	f7ff fef4 	bl	8000518 <clear_RX_buffer>
 	  				HAL_UART_Transmit(&huart2, (uint8_t*)MESSAGE_END, strlen(MESSAGE_END), HAL_MAX_DELAY);
- 8000730:	463b      	mov	r3, r7
+ 8000730:	1d3b      	adds	r3, r7, #4
  8000732:	4618      	mov	r0, r3
  8000734:	f7ff fd66 	bl	8000204 <strlen>
  8000738:	4603      	mov	r3, r0
  800073a:	b29a      	uxth	r2, r3
- 800073c:	4639      	mov	r1, r7
+ 800073c:	1d39      	adds	r1, r7, #4
  800073e:	f04f 33ff 	mov.w	r3, #4294967295
  8000742:	480f      	ldr	r0, [pc, #60]	; (8000780 <main+0x234>)
  8000744:	f004 fd79 	bl	800523a <HAL_UART_Transmit>
@@ -673,20 +673,20 @@ int main(void)
 	  		}
 	  		else{																											// RX beginnt nicht mit "AT+LED --> clear buffer
 	  			clear_RX_buffer(rx_buffer);
- 800074c:	f107 0360 	add.w	r3, r7, #96	; 0x60
+ 800074c:	f107 0364 	add.w	r3, r7, #100	; 0x64
  8000750:	4618      	mov	r0, r3
  8000752:	f7ff fee1 	bl	8000518 <clear_RX_buffer>
 	  			HAL_UART_Transmit(&huart2, (uint8_t*)MESSAGE_BEGIN, strlen(MESSAGE_BEGIN), HAL_MAX_DELAY);
- 8000756:	f107 0324 	add.w	r3, r7, #36	; 0x24
+ 8000756:	f107 0328 	add.w	r3, r7, #40	; 0x28
  800075a:	4618      	mov	r0, r3
  800075c:	f7ff fd52 	bl	8000204 <strlen>
  8000760:	4603      	mov	r3, r0
  8000762:	b29a      	uxth	r2, r3
- 8000764:	f107 0124 	add.w	r1, r7, #36	; 0x24
+ 8000764:	f107 0128 	add.w	r1, r7, #40	; 0x28
  8000768:	f04f 33ff 	mov.w	r3, #4294967295
  800076c:	4804      	ldr	r0, [pc, #16]	; (8000780 <main+0x234>)
  800076e:	f004 fd64 	bl	800523a <HAL_UART_Transmit>
-	  		HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, HAL_MAX_DELAY);
+	 	  	HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, HAL_MAX_DELAY);
  8000772:	e71f      	b.n	80005b4 <main+0x68>
  8000774:	080084d8 	.word	0x080084d8
  8000778:	080084f4 	.word	0x080084f4
@@ -1318,8 +1318,8 @@ static void MX_GPIO_Init(void)
  8000b24:	687b      	ldr	r3, [r7, #4]
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOE, LED3_Pin|LED4_Pin|LED1_Pin|LED2_Pin, GPIO_PIN_RESET);
- 8000b26:	2200      	movs	r2, #0
+  HAL_GPIO_WritePin(GPIOE, LED3_Pin|LED4_Pin|LED1_Pin|LED2_Pin, GPIO_PIN_SET);
+ 8000b26:	2201      	movs	r2, #1
  8000b28:	210f      	movs	r1, #15
  8000b2a:	487b      	ldr	r0, [pc, #492]	; (8000d18 <MX_GPIO_Init+0x2e8>)
  8000b2c:	f000 ffe2 	bl	8001af4 <HAL_GPIO_WritePin>

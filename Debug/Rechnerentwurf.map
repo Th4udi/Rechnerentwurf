@@ -6713,35 +6713,35 @@ LOAD c:/st/stm32cubeide_1.12.0/stm32cubeide/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_macro   0x0000000000023b6d      0x457 ./USB_HOST/Target/usbh_conf.o
  .debug_macro   0x0000000000023fc4      0x23e ./USB_HOST/Target/usbh_platform.o
 
-.debug_line     0x0000000000000000    0x1c0b0
+.debug_line     0x0000000000000000    0x1c0ae
  .debug_line    0x0000000000000000      0x782 ./Core/Src/clear_RX_buffer.o
- .debug_line    0x0000000000000782      0xda2 ./Core/Src/main.o
- .debug_line    0x0000000000001524      0xa25 ./Core/Src/stm32f4xx_hal_msp.o
- .debug_line    0x0000000000001f49      0x843 ./Core/Src/stm32f4xx_it.o
- .debug_line    0x000000000000278c      0x7ea ./Core/Src/system_stm32f4xx.o
- .debug_line    0x0000000000002f76       0x88 ./Core/Startup/startup_stm32f412zgtx.o
- .debug_line    0x0000000000002ffe      0xa50 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
- .debug_line    0x0000000000003a4e      0xcff ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
- .debug_line    0x000000000000474d      0xbb0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
- .debug_line    0x00000000000052fd     0x124d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_hcd.o
- .debug_line    0x000000000000654a     0x3a05 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
- .debug_line    0x0000000000009f4f     0x1413 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s.o
- .debug_line    0x000000000000b362     0x14e8 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s_ex.o
- .debug_line    0x000000000000c84a     0x14fa ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_qspi.o
- .debug_line    0x000000000000dd44      0xdd8 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
- .debug_line    0x000000000000eb1c     0x1072 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o
- .debug_line    0x000000000000fb8e      0xd79 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_sram.o
- .debug_line    0x0000000000010907     0x2af5 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
- .debug_line    0x00000000000133fc      0x8c9 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_fsmc.o
- .debug_line    0x0000000000013cc5     0x1b0f ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_usb.o
- .debug_line    0x00000000000157d4      0xf7e ./Middlewares/ST/STM32_USB_Host_Library/Class/CDC/Src/usbh_cdc.o
- .debug_line    0x0000000000016752     0x11fa ./Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_core.o
- .debug_line    0x000000000001794c     0x10bd ./Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_ctlreq.o
- .debug_line    0x0000000000018a09      0xb56 ./Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_ioreq.o
- .debug_line    0x000000000001955f      0xb00 ./Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_pipes.o
- .debug_line    0x000000000001a05f      0xaea ./USB_HOST/App/usb_host.o
- .debug_line    0x000000000001ab49      0xdcc ./USB_HOST/Target/usbh_conf.o
- .debug_line    0x000000000001b915      0x79b ./USB_HOST/Target/usbh_platform.o
+ .debug_line    0x0000000000000782      0xda0 ./Core/Src/main.o
+ .debug_line    0x0000000000001522      0xa25 ./Core/Src/stm32f4xx_hal_msp.o
+ .debug_line    0x0000000000001f47      0x843 ./Core/Src/stm32f4xx_it.o
+ .debug_line    0x000000000000278a      0x7ea ./Core/Src/system_stm32f4xx.o
+ .debug_line    0x0000000000002f74       0x88 ./Core/Startup/startup_stm32f412zgtx.o
+ .debug_line    0x0000000000002ffc      0xa50 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal.o
+ .debug_line    0x0000000000003a4c      0xcff ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cortex.o
+ .debug_line    0x000000000000474b      0xbb0 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_gpio.o
+ .debug_line    0x00000000000052fb     0x124d ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_hcd.o
+ .debug_line    0x0000000000006548     0x3a05 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.o
+ .debug_line    0x0000000000009f4d     0x1413 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s.o
+ .debug_line    0x000000000000b360     0x14e8 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2s_ex.o
+ .debug_line    0x000000000000c848     0x14fa ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_qspi.o
+ .debug_line    0x000000000000dd42      0xdd8 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc.o
+ .debug_line    0x000000000000eb1a     0x1072 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_rcc_ex.o
+ .debug_line    0x000000000000fb8c      0xd79 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_sram.o
+ .debug_line    0x0000000000010905     0x2af5 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_uart.o
+ .debug_line    0x00000000000133fa      0x8c9 ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_fsmc.o
+ .debug_line    0x0000000000013cc3     0x1b0f ./Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_usb.o
+ .debug_line    0x00000000000157d2      0xf7e ./Middlewares/ST/STM32_USB_Host_Library/Class/CDC/Src/usbh_cdc.o
+ .debug_line    0x0000000000016750     0x11fa ./Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_core.o
+ .debug_line    0x000000000001794a     0x10bd ./Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_ctlreq.o
+ .debug_line    0x0000000000018a07      0xb56 ./Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_ioreq.o
+ .debug_line    0x000000000001955d      0xb00 ./Middlewares/ST/STM32_USB_Host_Library/Core/Src/usbh_pipes.o
+ .debug_line    0x000000000001a05d      0xaea ./USB_HOST/App/usb_host.o
+ .debug_line    0x000000000001ab47      0xdcc ./USB_HOST/Target/usbh_conf.o
+ .debug_line    0x000000000001b913      0x79b ./USB_HOST/Target/usbh_platform.o
 
 .debug_str      0x0000000000000000    0xc8487
  .debug_str     0x0000000000000000    0xbc38d ./Core/Src/clear_RX_buffer.o

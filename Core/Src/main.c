@@ -129,9 +129,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  while (1) {
-
-	  		HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, HAL_MAX_DELAY);
+	 	  	HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, HAL_MAX_DELAY);
 
 	  		if (rx_buffer[0] == 'A' && rx_buffer[1] == 'T' && rx_buffer[2] == '+' && rx_buffer[3] == 'L' && rx_buffer[4] == 'E' && rx_buffer[5] == 'D') {
 	  			if (rx_buffer[8] == 'e' && rx_buffer[9] == 'i' && rx_buffer[10] == 'n') {
@@ -193,7 +191,7 @@ int main(void)
     /* USER CODE BEGIN 3 */
 
   /* USER CODE END 3 */
-}
+
 
 /**
   * @brief System Clock Configuration
@@ -436,7 +434,7 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOE, LED3_Pin|LED4_Pin|LED1_Pin|LED2_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOE, LED3_Pin|LED4_Pin|LED1_Pin|LED2_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(GPIOF, LCD_BLCTRL_Pin|EXT_RESET_Pin|CTP_RST_Pin, GPIO_PIN_RESET);
