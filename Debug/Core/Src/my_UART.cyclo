@@ -1,0 +1,2 @@
+my_UART.c:14:6:clear_RX_buffer	2
+my_UART.c:20:6:switch_UART_LED	22
