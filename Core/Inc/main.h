@@ -191,6 +191,8 @@ void Error_Handler(void);
 #define FMC_NWE_GPIO_Port GPIOD
 #define FMC_NE1_Pin GPIO_PIN_7
 #define FMC_NE1_GPIO_Port GPIOD
+#define SW_CS1_SPI_Pin GPIO_PIN_12
+#define SW_CS1_SPI_GPIO_Port GPIOG
 #define SWO_Pin GPIO_PIN_3
 #define SWO_GPIO_Port GPIOB
 #define CODEC_I2S3ext_SD_Pin GPIO_PIN_4
