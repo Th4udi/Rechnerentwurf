@@ -20,7 +20,7 @@ void clear_RX_buffer(uint8_t *p_rx_buffer) {
 void switch_UART_LED() {
 	uint8_t rx_buffer[RX_BUFFER_SIZE];
 
-	HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, TIMEOUT_MS);
+	HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, UART_TIMEOUT_MS);
 	if(rx_buffer[0] != '\0'){
 		if (rx_buffer[0] == 'A' && rx_buffer[1] == 'T' && rx_buffer[2] == '+'
 				&& rx_buffer[3] == 'L' && rx_buffer[4] == 'E'
@@ -42,8 +42,7 @@ void switch_UART_LED() {
 					break;
 				default:
 					clear_RX_buffer(rx_buffer);	// RX enthält nicht 1...4 --> clear buffer
-					HAL_UART_Transmit(&huart2, (uint8_t*) LED_NUMBER_RANGE,
-							strlen(LED_NUMBER_RANGE), HAL_MAX_DELAY);
+					HAL_UART_Transmit(&huart2, (uint8_t*) LED_NUMBER_RANGE, strlen(LED_NUMBER_RANGE), UART_TIMEOUT_MS);
 					break;
 				}
 			} else if (rx_buffer[8] == 'a' && rx_buffer[9] == 'u'
@@ -64,17 +63,16 @@ void switch_UART_LED() {
 				default:
 					clear_RX_buffer(rx_buffer);	// RX enthält nicht 1...4 --> clear buffer
 					HAL_UART_Transmit(&huart2, (uint8_t*) LED_NUMBER_RANGE,
-							strlen(LED_NUMBER_RANGE), HAL_MAX_DELAY);
+							strlen(LED_NUMBER_RANGE), UART_TIMEOUT_MS);
 					break;
 				}
 			} else {				// weder "ein" noch "aus" --> clear buffer
 				clear_RX_buffer(rx_buffer);
-				HAL_UART_Transmit(&huart2, (uint8_t*) MESSAGE_END,
-						strlen(MESSAGE_END), HAL_MAX_DELAY);
+				HAL_UART_Transmit(&huart2, (uint8_t*) MESSAGE_END, strlen(MESSAGE_END), UART_TIMEOUT_MS);
 			}
 		} else {				// RX beginnt nicht mit "AT+LED --> clear buffer
 			clear_RX_buffer(rx_buffer);
-			HAL_UART_Transmit(&huart2, (uint8_t*) MESSAGE_BEGIN, strlen(MESSAGE_BEGIN), HAL_MAX_DELAY);
+			HAL_UART_Transmit(&huart2, (uint8_t*) MESSAGE_BEGIN, strlen(MESSAGE_BEGIN), UART_TIMEOUT_MS);
 		}
 	}
 }
