@@ -87,6 +87,8 @@ void MX_USB_HOST_Process(void);
 int main(void)
 {
   /* USER CODE BEGIN 1 */
+	uint8_t SPI_data;
+	uint8_t SPI_last_data;
 
   /* USER CODE END 1 */
 
@@ -124,7 +126,17 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1){
 	  //switch_UART_LED();
-	  send_and_receive_SPI(WHO_AM_I);
+
+
+	  SPI_data = send_and_receive_SPI(WHO_AM_I);
+
+	  if(SPI_data != SPI_last_data){
+		  HAL_UART_Transmit(&huart2, &SPI_data, sizeof(SPI_data), UART_TIMEOUT_MS);
+	  }
+	  SPI_last_data = SPI_data;
+
+
+
 
 
 
