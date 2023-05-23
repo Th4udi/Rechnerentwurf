@@ -37,16 +37,16 @@ uint8_t send_and_receive_SPI(uint8_t register_adress){
 	return spi_data;
 }
 
-uint8_t get_Temp_deg(){
+float get_Temp_deg(){
 	static uint8_t temp_deg_H;
 	static uint8_t temp_deg_L;
 	uint16_t temp;
-	uint8_t temp_deg;
+	float temp_deg;
 
 	temp_deg_H = send_and_receive_SPI(TEMP_OUT_H);
 	temp_deg_L = send_and_receive_SPI(TEMP_OUT_L);
 	temp = (temp_deg_H << 8) | temp_deg_L;
-	temp_deg = (temp / TEMP_SENSETIVITY) + ROOM_TEMP_OFFSET;
+	temp_deg = ((temp - ROOM_TEMP_OFFSET) / TEMP_SENSETIVITY) + ROOM_TEMP_OFFSET;
 	return temp_deg;
 }
 

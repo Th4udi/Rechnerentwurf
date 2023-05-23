@@ -79,13 +79,13 @@ void switch_UART_LED() {
 }
 
 void show_Temp_deg_on_call(){
-	uint8_t rx_buffer[RX_BUFFER_SIZE];
-	uint8_t temp_deg;
-	HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, UART_TIMEOUT_MS);
+	char rx_buffer[RX_BUFFER_SIZE];
+	char tx_buffer[TX_BUFFER_SIZE];
+	HAL_UART_Receive(&huart2, (uint8_t *)rx_buffer, RX_BUFFER_SIZE, UART_TIMEOUT_MS);
 
-	if(strcmp((char*)rx_buffer, GET_TEMP_COMMAND) == 0){
-		  temp_deg = get_Temp_deg();
-		  HAL_UART_Transmit(&huart2, &temp_deg, sizeof(temp_deg), UART_TIMEOUT_MS);
+	if(strcmp(rx_buffer, GET_TEMP_COMMAND) == 0){
+		sprintf(tx_buffer, "Temp_deg: %.2f \n", get_Temp_deg());
+		HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TIMEOUT_MS);
 	}
-	clear_RX_buffer(rx_buffer);
+	memset(rx_buffer, 0 , RX_BUFFER_SIZE);
 }
