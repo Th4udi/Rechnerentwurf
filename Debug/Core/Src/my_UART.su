@@ -1,2 +1,3 @@
-../Core/Src/my_UART.c:14:6:clear_RX_buffer	24	static
-../Core/Src/my_UART.c:20:6:switch_UART_LED	24	static
+../Core/Src/my_UART.c:15:6:clear_RX_buffer	24	static
+../Core/Src/my_UART.c:21:6:switch_UART_LED	24	static
+../Core/Src/my_UART.c:81:6:show_Temp_deg_on_call	24	static

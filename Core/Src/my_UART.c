@@ -6,6 +6,7 @@
  */
 #include "main.h"
 #include "my_UART.h"
+#include "my_SPI.h"
 #include <string.h>
 #include <stdio.h>
 
@@ -77,3 +78,14 @@ void switch_UART_LED() {
 	}
 }
 
+void show_Temp_deg_on_call(){
+	uint8_t rx_buffer[RX_BUFFER_SIZE];
+	uint8_t temp_deg;
+	HAL_UART_Receive(&huart2, rx_buffer, RX_BUFFER_SIZE, UART_TIMEOUT_MS);
+
+	if(strcmp((char*)rx_buffer, GET_TEMP_COMMAND) == 0){
+		  temp_deg = get_Temp_deg();
+		  HAL_UART_Transmit(&huart2, &temp_deg, sizeof(temp_deg), UART_TIMEOUT_MS);
+	}
+	clear_RX_buffer(rx_buffer);
+}

@@ -10,5 +10,9 @@
 
 #define SPI_TIMEOUT_MS 1000
 #define SPI_SIZE_BYTE 1
+#define TEMP_SENSETIVITY 333.87
+#define ROOM_TEMP_OFFSET 21
+
 uint8_t send_and_receive_SPI(uint8_t register_adress);
+uint8_t get_Temp_deg();
 #endif /* INC_MY_SPI_H_ */

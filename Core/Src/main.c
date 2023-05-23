@@ -87,8 +87,6 @@ void MX_USB_HOST_Process(void);
 int main(void)
 {
   /* USER CODE BEGIN 1 */
-	uint8_t SPI_data;
-	uint8_t SPI_last_data;
 
   /* USER CODE END 1 */
 
@@ -127,19 +125,16 @@ int main(void)
   while (1){
 	  //switch_UART_LED();
 
-
+	  /*
 	  SPI_data = send_and_receive_SPI(WHO_AM_I);
 
 	  if(SPI_data != SPI_last_data){
 		  HAL_UART_Transmit(&huart2, &SPI_data, sizeof(SPI_data), UART_TIMEOUT_MS);
 	  }
 	  SPI_last_data = SPI_data;
+	  */
 
-
-
-
-
-
+	  show_Temp_deg_on_call();
 
 
   }
@@ -363,8 +358,8 @@ static void MX_SPI1_Init(void)
   hspi1.Init.Mode = SPI_MODE_MASTER;
   hspi1.Init.Direction = SPI_DIRECTION_2LINES;
   hspi1.Init.DataSize = SPI_DATASIZE_8BIT;
-  hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
-  hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
+  hspi1.Init.CLKPolarity = SPI_POLARITY_HIGH;
+  hspi1.Init.CLKPhase = SPI_PHASE_2EDGE;
   hspi1.Init.NSS = SPI_NSS_SOFT;
   hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_128;
   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
