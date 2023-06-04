@@ -25,6 +25,7 @@
 /* USER CODE BEGIN Includes */
 #include "my_UART.h"
 #include "my_SPI.h"
+#include <string.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -86,6 +87,7 @@ void StartCommunicationTask(void const * argument);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
 
 /* USER CODE END 0 */
 
@@ -182,7 +184,7 @@ int main(void)
   while (1){
 	  //switch_UART_LED();
 
-	 show_Temp_deg_on_call();
+	// show_Temp_deg_on_call();
 
 
   }
@@ -689,11 +691,12 @@ void StartLEDTask(void const * argument)
   /* init code for USB_HOST */
   MX_USB_HOST_Init();
   /* USER CODE BEGIN 5 */
+
   /* Infinite loop */
   for(;;)
   {
 
-    osDelay(1);
+   // osDelay(1);
   }
   /* USER CODE END 5 */
 }
@@ -708,10 +711,19 @@ void StartLEDTask(void const * argument)
 void StartSensorTask(void const * argument)
 {
   /* USER CODE BEGIN StartSensorTask */
+	int QueueValue;
   /* Infinite loop */
   for(;;)
   {
-
+	  if(xQueueReceive(SensorQueueHandle, (void*)&QueueValue, 0) == pdTRUE){
+		  QueueValue &=~(0b1000000000000000000000000000);
+		  if(QueueValue == 1){
+			  xSemaphoreTake(UARTMutexHandle, UART_MUTEX_TIMEOUT_MS);
+			  show_Temp_deg_on_call();
+			  xSemaphoreGive(UARTMutexHandle);
+			  QueueValue = 0;
+		  }
+	  }
     osDelay(1);
   }
   /* USER CODE END StartSensorTask */
@@ -727,9 +739,25 @@ void StartSensorTask(void const * argument)
 void StartCommunicationTask(void const * argument)
 {
   /* USER CODE BEGIN StartCommunicationTask */
+
+	uint16_t QueueValue = 0;
+	char rx_buffer[RX_BUFFER_SIZE];
+
+
   /* Infinite loop */
   for(;;)
   {
+		xSemaphoreTake(UARTMutexHandle, UART_MUTEX_TIMEOUT_MS);
+		memset(rx_buffer, 0 , RX_BUFFER_SIZE);
+		HAL_UART_Receive(&huart2,(uint8_t *) rx_buffer, RX_BUFFER_SIZE, UART_TIMEOUT_MS);
+		xSemaphoreGive(UARTMutexHandle);
+		if(strstr(rx_buffer, GET_TEMP_COMMAND) != NULL){
+			QueueValue = 1;
+			xQueueSend(SensorQueueHandle, (void*) &QueueValue, 0);
+		}
+		else{
+			QueueValue = 0;
+		}
 
     osDelay(1);
   }
@@ -747,6 +775,7 @@ void Error_Handler(void)
   __disable_irq();
   while (1)
   {
+
   }
   /* USER CODE END Error_Handler_Debug */
 }

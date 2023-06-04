@@ -213,6 +213,7 @@ void Error_Handler(void);
 /* USER CODE BEGIN Private defines */
 
 #define MUTEX_TIMEOUT 1000
+#define UART_MUTEX_TIMEOUT_MS 10
 
 enum MPU9250{
 	TEMP_OUT_H = 0x41,
