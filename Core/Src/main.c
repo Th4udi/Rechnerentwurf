@@ -18,6 +18,7 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "cmsis_os.h"
 #include "usb_host.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -55,6 +56,12 @@ UART_HandleTypeDef huart2;
 
 SRAM_HandleTypeDef hsram1;
 
+osThreadId LEDHandle;
+osThreadId SensorHandle;
+osThreadId CommunicationHandle;
+osMessageQId LEDQueueHandle;
+osMessageQId SensorQueueHandle;
+osMutexId UARTMutexHandle;
 /* USER CODE BEGIN PV */
 
 /* USER CODE END PV */
@@ -69,7 +76,9 @@ static void MX_I2S3_Init(void);
 static void MX_QUADSPI_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_SPI1_Init(void);
-void MX_USB_HOST_Process(void);
+void StartLEDTask(void const * argument);
+void StartSensorTask(void const * argument);
+void StartCommunicationTask(void const * argument);
 
 /* USER CODE BEGIN PFP */
 
@@ -113,12 +122,61 @@ int main(void)
   MX_I2S3_Init();
   MX_QUADSPI_Init();
   MX_USART2_UART_Init();
-  MX_USB_HOST_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
 
+  /* Create the mutex(es) */
+  /* definition and creation of UARTMutex */
+  osMutexDef(UARTMutex);
+  UARTMutexHandle = osMutexCreate(osMutex(UARTMutex));
+
+  /* USER CODE BEGIN RTOS_MUTEX */
+  /* add mutexes, ... */
+  /* USER CODE END RTOS_MUTEX */
+
+  /* USER CODE BEGIN RTOS_SEMAPHORES */
+  /* add semaphores, ... */
+  /* USER CODE END RTOS_SEMAPHORES */
+
+  /* USER CODE BEGIN RTOS_TIMERS */
+  /* start timers, add new ones, ... */
+  /* USER CODE END RTOS_TIMERS */
+
+  /* Create the queue(s) */
+  /* definition and creation of LEDQueue */
+  osMessageQDef(LEDQueue, 16, uint16_t);
+  LEDQueueHandle = osMessageCreate(osMessageQ(LEDQueue), NULL);
+
+  /* definition and creation of SensorQueue */
+  osMessageQDef(SensorQueue, 16, uint16_t);
+  SensorQueueHandle = osMessageCreate(osMessageQ(SensorQueue), NULL);
+
+  /* USER CODE BEGIN RTOS_QUEUES */
+  /* add queues, ... */
+  /* USER CODE END RTOS_QUEUES */
+
+  /* Create the thread(s) */
+  /* definition and creation of LED */
+  osThreadDef(LED, StartLEDTask, osPriorityNormal, 0, 128);
+  LEDHandle = osThreadCreate(osThread(LED), NULL);
+
+  /* definition and creation of Sensor */
+  osThreadDef(Sensor, StartSensorTask, osPriorityNormal, 0, 128);
+  SensorHandle = osThreadCreate(osThread(Sensor), NULL);
+
+  /* definition and creation of Communication */
+  osThreadDef(Communication, StartCommunicationTask, osPriorityNormal, 0, 128);
+  CommunicationHandle = osThreadCreate(osThread(Communication), NULL);
+
+  /* USER CODE BEGIN RTOS_THREADS */
+  /* add threads, ... */
+  /* USER CODE END RTOS_THREADS */
+
+  /* Start scheduler */
+  osKernelStart();
+  /* We should never get here as control is now taken by the scheduler */
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1){
@@ -130,7 +188,6 @@ int main(void)
   }
 
     /* USER CODE END WHILE */
-    MX_USB_HOST_Process();
 
     /* USER CODE BEGIN 3 */
 
@@ -619,6 +676,65 @@ static void MX_FSMC_Init(void)
 /* USER CODE BEGIN 4 */
 
 /* USER CODE END 4 */
+
+/* USER CODE BEGIN Header_StartLEDTask */
+/**
+  * @brief  Function implementing the LED thread.
+  * @param  argument: Not used
+  * @retval None
+  */
+/* USER CODE END Header_StartLEDTask */
+void StartLEDTask(void const * argument)
+{
+  /* init code for USB_HOST */
+  MX_USB_HOST_Init();
+  /* USER CODE BEGIN 5 */
+  /* Infinite loop */
+  for(;;)
+  {
+
+    osDelay(1);
+  }
+  /* USER CODE END 5 */
+}
+
+/* USER CODE BEGIN Header_StartSensorTask */
+/**
+* @brief Function implementing the Sensor thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_StartSensorTask */
+void StartSensorTask(void const * argument)
+{
+  /* USER CODE BEGIN StartSensorTask */
+  /* Infinite loop */
+  for(;;)
+  {
+
+    osDelay(1);
+  }
+  /* USER CODE END StartSensorTask */
+}
+
+/* USER CODE BEGIN Header_StartCommunicationTask */
+/**
+* @brief Function implementing the Communication thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_StartCommunicationTask */
+void StartCommunicationTask(void const * argument)
+{
+  /* USER CODE BEGIN StartCommunicationTask */
+  /* Infinite loop */
+  for(;;)
+  {
+
+    osDelay(1);
+  }
+  /* USER CODE END StartCommunicationTask */
+}
 
 /**
   * @brief  This function is executed in case of error occurrence.

@@ -19,3 +19,5 @@ usbh_core.c:1245:6:USBH_LL_PortDisabled	1
 usbh_core.c:1259:9:USBH_IsPortEnabled	1
 usbh_core.c:1271:21:USBH_LL_Connect	1
 usbh_core.c:1297:21:USBH_LL_Disconnect	1
+usbh_core.c:1331:13:USBH_Process_OS	2
+usbh_core.c:1368:21:USBH_LL_NotifyURBChange	1
