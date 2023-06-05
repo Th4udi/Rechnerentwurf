@@ -214,6 +214,8 @@ void Error_Handler(void);
 
 #define MUTEX_TIMEOUT 1000
 #define UART_MUTEX_TIMEOUT_MS 10
+#define QUEUE_TIMEOUT_MS 10
+#define MAX_MESSAGE_LENGTH 20
 
 enum MPU9250{
 	TEMP_OUT_H = 0x41,

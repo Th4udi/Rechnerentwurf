@@ -165,7 +165,7 @@ int main(void)
   LEDHandle = osThreadCreate(osThread(LED), NULL);
 
   /* definition and creation of Sensor */
-  osThreadDef(Sensor, StartSensorTask, osPriorityNormal, 0, 128);
+  osThreadDef(Sensor, StartSensorTask, osPriorityNormal, 0, 512);
   SensorHandle = osThreadCreate(osThread(Sensor), NULL);
 
   /* definition and creation of Communication */
@@ -712,14 +712,16 @@ void StartSensorTask(void const * argument)
 {
   /* USER CODE BEGIN StartSensorTask */
 	int QueueValue;
+	float Temp_deg;
   /* Infinite loop */
   for(;;)
   {
-	  if(xQueueReceive(SensorQueueHandle, (void*)&QueueValue, 0) == pdTRUE){
+	  if(xQueueReceive(SensorQueueHandle, (void*)&QueueValue, QUEUE_TIMEOUT_MS) == pdTRUE){
 		  QueueValue &=~(0b1000000000000000000000000000);
 		  if(QueueValue == 1){
+			  Temp_deg = get_Temp_deg();
 			  xSemaphoreTake(UARTMutexHandle, UART_MUTEX_TIMEOUT_MS);
-			  show_Temp_deg_on_call();
+			  show_Temp_deg_on_call(Temp_deg);
 			  xSemaphoreGive(UARTMutexHandle);
 			  QueueValue = 0;
 		  }
@@ -741,27 +743,66 @@ void StartCommunicationTask(void const * argument)
   /* USER CODE BEGIN StartCommunicationTask */
 
 	uint16_t QueueValue = 0;
-	char rx_buffer[RX_BUFFER_SIZE];
+	char Character[RX_BUFFER_SIZE];
+	char rx_buffer[MAX_MESSAGE_LENGTH];
+	uint8_t counter = 0;
+	uint8_t StringEnd = 0;
 
 
   /* Infinite loop */
   for(;;)
   {
+		memset(rx_buffer, 0 , MAX_MESSAGE_LENGTH);
+		memset(Character, 0 , RX_BUFFER_SIZE);
+		StringEnd = 0;
+
 		xSemaphoreTake(UARTMutexHandle, UART_MUTEX_TIMEOUT_MS);
-		memset(rx_buffer, 0 , RX_BUFFER_SIZE);
-		HAL_UART_Receive(&huart2,(uint8_t *) rx_buffer, RX_BUFFER_SIZE, UART_TIMEOUT_MS);
+		while(HAL_UART_Receive(&huart2,(uint8_t *) Character, RX_BUFFER_SIZE, UART_TIMEOUT_MS) == HAL_OK){
+			if((Character[0] == 'A' || rx_buffer[0] == 'A') && StringEnd != 1){
+				rx_buffer[counter] = Character[0];
+				counter++;
+			}
+			if(Character[0] == '\0'){
+				StringEnd = 1;
+				counter = 0;
+			}
+		}
 		xSemaphoreGive(UARTMutexHandle);
+		osDelay(100);
+/*
 		if(strstr(rx_buffer, GET_TEMP_COMMAND) != NULL){
 			QueueValue = 1;
-			xQueueSend(SensorQueueHandle, (void*) &QueueValue, 0);
+			xQueueSend(SensorQueueHandle, (void*) &QueueValue, QUEUE_TIMEOUT_MS);
 		}
 		else{
 			QueueValue = 0;
 		}
+*/
 
-    osDelay(1);
+    //osDelay(1);
   }
   /* USER CODE END StartCommunicationTask */
+}
+
+/**
+  * @brief  Period elapsed callback in non blocking mode
+  * @note   This function is called  when TIM1 interrupt took place, inside
+  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
+  * a global variable "uwTick" used as application time base.
+  * @param  htim : TIM handle
+  * @retval None
+  */
+void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
+{
+  /* USER CODE BEGIN Callback 0 */
+
+  /* USER CODE END Callback 0 */
+  if (htim->Instance == TIM1) {
+    HAL_IncTick();
+  }
+  /* USER CODE BEGIN Callback 1 */
+
+  /* USER CODE END Callback 1 */
 }
 
 /**

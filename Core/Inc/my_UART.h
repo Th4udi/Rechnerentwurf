@@ -7,9 +7,9 @@
 
 #ifndef INC_MY_UART_H_
 #define INC_MY_UART_H_
-#define UART_TIMEOUT_MS 500
+#define UART_TIMEOUT_MS 0
 
-#define RX_BUFFER_SIZE 20 // AT+LEDx_ein = 11 byte (+ 2 for /0 (and 2 for /n)?) --> 11...15byte
+#define RX_BUFFER_SIZE 1 // AT+LEDx_ein = 11 byte (+ 2 for /0 (and 2 for /n)?) --> 11...15byte
 #define COMMAND_LENGTH 3  // define the length of the command word ein/aus = 3 characters long
 #define TX_BUFFER_SIZE 50
 
@@ -22,6 +22,6 @@
 
 void clear_RX_buffer(uint8_t *p_rx_buffer);
 void switch_UART_LED();
-void show_Temp_deg_on_call();
+void show_Temp_deg_on_call(float Temp_deg);
 
 #endif /* INC_MY_UART_H_ */

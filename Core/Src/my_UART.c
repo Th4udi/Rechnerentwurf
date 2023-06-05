@@ -78,10 +78,10 @@ void switch_UART_LED() {
 	}
 }
 
-void show_Temp_deg_on_call(){
+void show_Temp_deg_on_call(float Temp_deg){
 	char tx_buffer[TX_BUFFER_SIZE];
-		sprintf(tx_buffer, "Temp_deg: %.2f \n", get_Temp_deg());
-		HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TIMEOUT_MS);
+	sprintf(tx_buffer, "Temp_deg: %.2f \n", Temp_deg);
+	HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TIMEOUT_MS);
 }
 
 
