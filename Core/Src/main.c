@@ -691,12 +691,54 @@ void StartLEDTask(void const * argument)
   /* init code for USB_HOST */
   MX_USB_HOST_Init();
   /* USER CODE BEGIN 5 */
-
+  int QueueValue;
   /* Infinite loop */
   for(;;)
   {
-
-   // osDelay(1);
+	  if(xQueueReceive(LEDQueueHandle, (void*)&QueueValue, QUEUE_TIMEOUT_MS) == pdTRUE){
+	  		  QueueValue &=~(0b1000000000000000000000000000);
+	  		  /*
+	  		   * switch LED's
+	  		   * QueueValue:
+	  		   * 1 --> LED 1 ein
+	  		   * 2 --> LED 2 ein
+	  		   * 3 --> LED 3 ein
+	  		   * 4 --> LED 4 ein
+	  		   * 5 --> LED 1 aus
+	  		   * 6 --> LED 2 aus
+	  		   * 7 --> LED 3 aus
+	  		   * 8 --> LED 4 aus
+	  		   */
+	  		  switch(QueueValue){
+				case 1:
+					HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
+					break;
+				case 2:
+					HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_RESET);
+					break;
+				case 3:
+					HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, GPIO_PIN_RESET);
+					break;
+				case 4:
+					HAL_GPIO_WritePin(LED4_GPIO_Port, LED4_Pin, GPIO_PIN_RESET);
+					break;
+				case 5:
+					HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
+					break;
+				case 6:
+					HAL_GPIO_WritePin(LED2_GPIO_Port, LED2_Pin, GPIO_PIN_SET);
+					break;
+				case 7:
+					HAL_GPIO_WritePin(LED3_GPIO_Port, LED3_Pin, GPIO_PIN_SET);
+					break;
+				case 8:
+					HAL_GPIO_WritePin(LED4_GPIO_Port, LED4_Pin, GPIO_PIN_SET);
+					break;
+				default:
+					break;
+	  		  }
+	  }
+    osDelay(1);
   }
   /* USER CODE END 5 */
 }
@@ -720,7 +762,7 @@ void StartSensorTask(void const * argument)
 		  QueueValue &=~(0b1000000000000000000000000000);
 		  if(QueueValue == 1){
 			  Temp_deg = get_Temp_deg();
-			  xSemaphoreTake(UARTMutexHandle, UART_MUTEX_TIMEOUT_MS);
+			  xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
 			  show_Temp_deg_on_call(Temp_deg);
 			  xSemaphoreGive(UARTMutexHandle);
 			  QueueValue = 0;
@@ -746,29 +788,88 @@ void StartCommunicationTask(void const * argument)
 	char Character[RX_BUFFER_SIZE];
 	char rx_buffer[MAX_MESSAGE_LENGTH];
 	uint8_t counter = 0;
-	uint8_t StringEnd = 0;
-
+	uint8_t buffer_counter = 0;
 
   /* Infinite loop */
   for(;;)
   {
-		memset(rx_buffer, 0 , MAX_MESSAGE_LENGTH);
-		memset(Character, 0 , RX_BUFFER_SIZE);
-		StringEnd = 0;
+	  memset(Character, 0 , RX_BUFFER_SIZE);
+	  memset(rx_buffer, 0 , MAX_MESSAGE_LENGTH);
+	  counter = 0;
+	  buffer_counter = 0;
+	  QueueValue = 0;
 
-		xSemaphoreTake(UARTMutexHandle, UART_MUTEX_TIMEOUT_MS);
-		while(HAL_UART_Receive(&huart2,(uint8_t *) Character, RX_BUFFER_SIZE, UART_TIMEOUT_MS) == HAL_OK){
-			if((Character[0] == 'A' || rx_buffer[0] == 'A') && StringEnd != 1){
-				rx_buffer[counter] = Character[0];
-				counter++;
-			}
-			if(Character[0] == '\0'){
-				StringEnd = 1;
-				counter = 0;
-			}
-		}
-		xSemaphoreGive(UARTMutexHandle);
-		osDelay(100);
+	  xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
+	  HAL_UART_Receive(&huart2,(uint8_t *) Character, RX_BUFFER_SIZE, UART_TIMEOUT_MS);
+	  xSemaphoreGive(UARTMutexHandle);
+
+	  for(int i = 0; i <= RX_BUFFER_SIZE; i++){
+		  if(Character[i] == 'A'){
+			  counter = i;
+			  while(Character[counter] != '\0'){
+				  rx_buffer[buffer_counter] = Character[counter];
+				  counter++;
+				  buffer_counter++;
+			  }
+		  }
+	  }
+	  if(rx_buffer[0] == 'A'){
+		  if(strcmp(rx_buffer, GET_TEMP_COMMAND) == 0){
+			  QueueValue = 1;
+			  xQueueSend(SensorQueueHandle, (void*) &QueueValue, 0);
+		  }
+
+		  /*
+		   * switch LED's
+		   * QueueValue:
+		   * 1 --> LED 1 ein
+		   * 2 --> LED 2 ein
+		   * 3 --> LED 3 ein
+		   * 4 --> LED 4 ein
+		   * 5 --> LED 1 aus
+		   * 6 --> LED 2 aus
+		   * 7 --> LED 3 aus
+		   * 8 --> LED 4 aus
+		   */
+		  if(strstr(rx_buffer, SWITCH_LED_COMMAND) != NULL){
+			  if(strstr(rx_buffer, "ein") != NULL){
+				  switch(rx_buffer[6]){
+				  case '1':
+					  QueueValue = 1;
+					  break;
+				  case '2':
+					  QueueValue = 2;
+					  break;
+				  case '3':
+					  QueueValue = 3;
+					  break;
+				  case '4':
+					  QueueValue = 4;
+				  default:
+					  break;
+				  }
+			  }
+			  if(strstr(rx_buffer, "aus") != NULL){
+				  switch(rx_buffer[6]){
+				  case '1':
+					  QueueValue = 5;
+					  break;
+				  case '2':
+					  QueueValue = 6;
+					  break;
+				  case '3':
+					  QueueValue = 7;
+					  break;
+				  case '4':
+					  QueueValue = 8;
+				  default:
+					  break;
+				  }
+			  }
+			  xQueueSend(LEDQueueHandle, (void*) &QueueValue, 0);
+		  }
+	  }
+	  osDelay(1);
 /*
 		if(strstr(rx_buffer, GET_TEMP_COMMAND) != NULL){
 			QueueValue = 1;

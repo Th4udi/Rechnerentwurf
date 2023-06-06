@@ -213,7 +213,7 @@ void Error_Handler(void);
 /* USER CODE BEGIN Private defines */
 
 #define MUTEX_TIMEOUT 1000
-#define UART_MUTEX_TIMEOUT_MS 10
+#define UART_MUTEX_TIMEOUT_MS 1000
 #define QUEUE_TIMEOUT_MS 10
 #define MAX_MESSAGE_LENGTH 20
 
