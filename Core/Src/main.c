@@ -789,20 +789,29 @@ void StartCommunicationTask(void const * argument)
 	char rx_buffer[MAX_MESSAGE_LENGTH];
 	uint8_t counter = 0;
 	uint8_t buffer_counter = 0;
+	uint8_t test_counter = 0;
 
   /* Infinite loop */
   for(;;)
   {
-	  memset(Character, 0 , RX_BUFFER_SIZE);
-	  memset(rx_buffer, 0 , MAX_MESSAGE_LENGTH);
-	  counter = 0;
-	  buffer_counter = 0;
-	  QueueValue = 0;
 
+	 while(rx_buffer[0] == '\0' || (rx_buffer[test_counter] != '\0')){
 	  xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
-	  HAL_UART_Receive(&huart2,(uint8_t *) Character, RX_BUFFER_SIZE, UART_TIMEOUT_MS);
-	  xSemaphoreGive(UARTMutexHandle);
+	  if(HAL_UART_Receive(&huart2,(uint8_t *) Character, RX_BUFFER_SIZE, UART_TIMEOUT_MS) == HAL_OK){
+		  xSemaphoreGive(UARTMutexHandle);
+		  rx_buffer[test_counter] = Character[0];
+		  test_counter++;
+	  }
+	  else{
+		  xSemaphoreGive(UARTMutexHandle);
+		  osDelay(20);
+	  }
+	 }
+	 QueueValue = 1;
 
+
+
+/*
 	  for(int i = 0; i <= RX_BUFFER_SIZE; i++){
 		  if(Character[i] == 'A'){
 			  counter = i;
@@ -813,11 +822,14 @@ void StartCommunicationTask(void const * argument)
 			  }
 		  }
 	  }
+*/
+/*
 	  if(rx_buffer[0] == 'A'){
 		  if(strcmp(rx_buffer, GET_TEMP_COMMAND) == 0){
 			  QueueValue = 1;
 			  xQueueSend(SensorQueueHandle, (void*) &QueueValue, 0);
 		  }
+*/
 
 		  /*
 		   * switch LED's
@@ -831,6 +843,7 @@ void StartCommunicationTask(void const * argument)
 		   * 7 --> LED 3 aus
 		   * 8 --> LED 4 aus
 		   */
+/*
 		  if(strstr(rx_buffer, SWITCH_LED_COMMAND) != NULL){
 			  if(strstr(rx_buffer, "ein") != NULL){
 				  switch(rx_buffer[6]){
@@ -869,17 +882,7 @@ void StartCommunicationTask(void const * argument)
 			  xQueueSend(LEDQueueHandle, (void*) &QueueValue, 0);
 		  }
 	  }
-	  osDelay(1);
-/*
-		if(strstr(rx_buffer, GET_TEMP_COMMAND) != NULL){
-			QueueValue = 1;
-			xQueueSend(SensorQueueHandle, (void*) &QueueValue, QUEUE_TIMEOUT_MS);
-		}
-		else{
-			QueueValue = 0;
-		}
-*/
-
+	  */
     //osDelay(1);
   }
   /* USER CODE END StartCommunicationTask */

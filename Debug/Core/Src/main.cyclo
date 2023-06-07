@@ -10,6 +10,6 @@ main.c:466:13:MX_GPIO_Init	1
 main.c:625:13:MX_FSMC_Init	2
 main.c:689:6:StartLEDTask	10
 main.c:753:6:StartSensorTask	3
-main.c:783:6:StartCommunicationTask	17
-main.c:896:6:HAL_TIM_PeriodElapsedCallback	2
-main.c:913:6:Error_Handler	1
+main.c:783:6:StartCommunicationTask	4
+main.c:899:6:HAL_TIM_PeriodElapsedCallback	2
+main.c:916:6:Error_Handler	1
