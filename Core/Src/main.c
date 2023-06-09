@@ -789,48 +789,35 @@ void StartCommunicationTask(void const * argument)
 	char rx_buffer[MAX_MESSAGE_LENGTH];
 	uint8_t counter = 0;
 	uint8_t buffer_counter = 0;
-	uint8_t test_counter = 0;
+	uint8_t UART_counter = 0;
+	uint8_t string_end = 0;
+
+	//memset(rx_buffer, '0', MAX_MESSAGE_LENGTH);
 
   /* Infinite loop */
   for(;;)
   {
-
-	 while(rx_buffer[0] == '\0' || (rx_buffer[test_counter] != '\0')){
 	  xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
-	  if(HAL_UART_Receive(&huart2,(uint8_t *) Character, RX_BUFFER_SIZE, UART_TIMEOUT_MS) == HAL_OK){
-		  xSemaphoreGive(UARTMutexHandle);
-		  rx_buffer[test_counter] = Character[0];
-		  test_counter++;
-	  }
-	  else{
-		  xSemaphoreGive(UARTMutexHandle);
-		  osDelay(20);
-	  }
-	 }
-	 QueueValue = 1;
-
-
-
-/*
-	  for(int i = 0; i <= RX_BUFFER_SIZE; i++){
-		  if(Character[i] == 'A'){
-			  counter = i;
-			  while(Character[counter] != '\0'){
-				  rx_buffer[buffer_counter] = Character[counter];
-				  counter++;
-				  buffer_counter++;
+	  while(HAL_UART_Receive(&huart2,(uint8_t *) Character, RX_BUFFER_SIZE, UART_TIMEOUT_MS) != HAL_TIMEOUT && string_end == 0){
+		  if(Character[0] == 'A' || rx_buffer[0] == 'A'){
+			  rx_buffer[UART_counter] = Character[0];
+			  if(rx_buffer[UART_counter] == '\0'){
+				  xSemaphoreGive(UARTMutexHandle);
+				  string_end = 1;
+				  UART_counter = 0;
+			  }
+			  else{
+			  UART_counter++;
 			  }
 		  }
 	  }
-*/
-/*
-	  if(rx_buffer[0] == 'A'){
-		  if(strcmp(rx_buffer, GET_TEMP_COMMAND) == 0){
+	  xSemaphoreGive(UARTMutexHandle);
+
+	  if(string_end == 1){
+		  if(strstr(rx_buffer, GET_TEMP_COMMAND) != NULL){
 			  QueueValue = 1;
 			  xQueueSend(SensorQueueHandle, (void*) &QueueValue, 0);
 		  }
-*/
-
 		  /*
 		   * switch LED's
 		   * QueueValue:
@@ -843,7 +830,6 @@ void StartCommunicationTask(void const * argument)
 		   * 7 --> LED 3 aus
 		   * 8 --> LED 4 aus
 		   */
-/*
 		  if(strstr(rx_buffer, SWITCH_LED_COMMAND) != NULL){
 			  if(strstr(rx_buffer, "ein") != NULL){
 				  switch(rx_buffer[6]){
@@ -881,9 +867,10 @@ void StartCommunicationTask(void const * argument)
 			  }
 			  xQueueSend(LEDQueueHandle, (void*) &QueueValue, 0);
 		  }
+		  memset(rx_buffer, '\0', MAX_MESSAGE_LENGTH);
+		  string_end = 0;
 	  }
-	  */
-    //osDelay(1);
+    osDelay(1);
   }
   /* USER CODE END StartCommunicationTask */
 }
