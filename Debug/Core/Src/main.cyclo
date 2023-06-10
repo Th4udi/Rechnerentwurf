@@ -11,5 +11,5 @@ main.c:625:13:MX_FSMC_Init	2
 main.c:689:6:StartLEDTask	10
 main.c:753:6:StartSensorTask	3
 main.c:783:6:StartCommunicationTask	19
-main.c:886:6:HAL_TIM_PeriodElapsedCallback	2
-main.c:903:6:Error_Handler	1
+main.c:884:6:HAL_TIM_PeriodElapsedCallback	2
+main.c:901:6:Error_Handler	1

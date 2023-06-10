@@ -787,8 +787,6 @@ void StartCommunicationTask(void const * argument)
 	uint16_t QueueValue = 0;
 	char Character[RX_BUFFER_SIZE];
 	char rx_buffer[MAX_MESSAGE_LENGTH];
-	uint8_t counter = 0;
-	uint8_t buffer_counter = 0;
 	uint8_t UART_counter = 0;
 	uint8_t string_end = 0;
 
@@ -870,7 +868,7 @@ void StartCommunicationTask(void const * argument)
 		  memset(rx_buffer, '\0', MAX_MESSAGE_LENGTH);
 		  string_end = 0;
 	  }
-    osDelay(1);
+    //osDelay(1);
   }
   /* USER CODE END StartCommunicationTask */
 }
