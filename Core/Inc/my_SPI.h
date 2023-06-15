@@ -14,5 +14,5 @@
 #define ROOM_TEMP_OFFSET 21
 
 uint8_t send_and_receive_SPI(uint8_t register_adress);
-float get_Temp_deg();
+float SPI_get_Temp_deg();
 #endif /* INC_MY_SPI_H_ */

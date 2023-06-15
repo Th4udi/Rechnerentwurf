@@ -222,6 +222,9 @@ enum MPU9250{
 	TEMP_OUT_L = 0x42,
 	WHO_AM_I = 0x75
 };
+
+//#define SPI_MODE
+#define I2C_MODE
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

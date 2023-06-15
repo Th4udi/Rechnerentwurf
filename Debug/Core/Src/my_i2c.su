@@ -1,0 +1,2 @@
+../Core/Src/my_i2c.c:22:9:send_and_receive_I2C	32	static
+../Core/Src/my_i2c.c:37:7:I2C_get_Temp_deg	16	static

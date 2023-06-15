@@ -25,6 +25,7 @@
 /* USER CODE BEGIN Includes */
 #include "my_UART.h"
 #include "my_SPI.h"
+#include "my_I2C.h"
 #include <string.h>
 /* USER CODE END Includes */
 
@@ -761,7 +762,14 @@ void StartSensorTask(void const * argument)
 	  if(xQueueReceive(SensorQueueHandle, (void*)&QueueValue, QUEUE_TIMEOUT_MS) == pdTRUE){
 		  QueueValue &=~(0b1000000000000000000000000000);
 		  if(QueueValue == 1){
-			  Temp_deg = get_Temp_deg();
+
+#ifdef SPI_MODE
+			  Temp_deg = SPI_get_Temp_deg();
+#endif
+
+#ifdef I2C_MODE
+			  Temp_deg = I2C_get_Temp_deg();
+#endif
 			  xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
 			  show_Temp_deg_on_call(Temp_deg);
 			  xSemaphoreGive(UARTMutexHandle);
