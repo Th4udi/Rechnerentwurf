@@ -27,6 +27,7 @@
 #include "my_SPI.h"
 #include "my_I2C.h"
 #include <string.h>
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -756,6 +757,35 @@ void StartSensorTask(void const * argument)
   /* USER CODE BEGIN StartSensorTask */
 	int QueueValue;
 	float Temp_deg;
+
+	char tx_buffer[TX_BUFFER_SIZE];
+
+	float Acc_x[NUMBOFSAMPLES];
+	float Acc_y[NUMBOFSAMPLES];
+	float Acc_z[NUMBOFSAMPLES];
+
+	float Acc[NUMBOFSAMPLES*2];
+
+	TickType_t xLastWakeTime;
+	const TickType_t xFrequency = pdMS_TO_TICKS(SAMPLETIME_MS);
+
+
+#ifdef I2C_MODE
+	if(INI_MPU9250A_Accelerometer()){
+		 xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
+		 strcpy(tx_buffer, "Acc Ini OK \n");
+		 HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
+		 xSemaphoreGive(UARTMutexHandle);
+	}
+	else{
+		 xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
+		 strcpy(tx_buffer, "Acc Ini failed \n");
+		 HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
+		 xSemaphoreGive(UARTMutexHandle);
+	}
+#endif
+
+
   /* Infinite loop */
   for(;;)
   {
@@ -769,11 +799,43 @@ void StartSensorTask(void const * argument)
 
 #ifdef I2C_MODE
 			  Temp_deg = I2C_get_Temp_deg();
+
+			  if(write_register_I2C(MPU9250A_ADRESS, ACCEL_CONFIG, ACC_CONFIG_8G)){
+				  strcpy(tx_buffer, "write register failed");
+			  }
+			  else{
+				  strcpy(tx_buffer, "write register ok");
+			  }
+
 #endif
 			  xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
 			  show_Temp_deg_on_call(Temp_deg);
+			  HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
 			  xSemaphoreGive(UARTMutexHandle);
 			  QueueValue = 0;
+		  }
+
+//Begin Frequenz
+		  else if(QueueValue == 2){
+
+			  xLastWakeTime = xTaskGetTickCount();
+			  for(int i = 0; i < NUMBOFSAMPLES; i++){
+				  Acc_x[i] = I2C_get_Accel('X');
+				  Acc_y[i] = I2C_get_Accel('Y');
+				  Acc_z[i] = I2C_get_Accel('Z');
+
+				  xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
+				  sprintf(tx_buffer, "X Axis: %d \n", Acc_x[i]);
+				  HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
+				  sprintf(tx_buffer, "Y Axis: %.2f \n", Acc_y[i]);
+				  HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
+				  sprintf(tx_buffer, "Z Axis: %.2f \n", Acc_z[i]);
+				  HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
+
+
+				  xSemaphoreGive(UARTMutexHandle);
+				  vTaskDelayUntil(&xLastWakeTime, xFrequency);
+			  }
 		  }
 	  }
     osDelay(1);
@@ -822,6 +884,10 @@ void StartCommunicationTask(void const * argument)
 	  if(string_end == 1){
 		  if(strstr(rx_buffer, GET_TEMP_COMMAND) != NULL){
 			  QueueValue = 1;
+			  xQueueSend(SensorQueueHandle, (void*) &QueueValue, 0);
+		  }
+		  else if(strstr(rx_buffer, GETFREQU) != NULL){
+			  QueueValue = 2;
 			  xQueueSend(SensorQueueHandle, (void*) &QueueValue, 0);
 		  }
 		  /*

@@ -20,6 +20,7 @@
 #define MESSAGE_DUMMY "AT+LEDx ein"
 #define GET_TEMP_COMMAND "AT+GETTEMP"
 #define SWITCH_LED_COMMAND "AT+LED"
+#define GETFREQU "AT+GETFREQU"
 
 
 void clear_RX_buffer(uint8_t *p_rx_buffer);
