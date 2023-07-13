@@ -1480,7 +1480,7 @@ int main(void)
  8001112:	6013      	str	r3, [r2, #0]
 
   /* definition and creation of Sensor */
-  osThreadDef(Sensor, StartSensorTask, osPriorityNormal, 0, 512);
+  osThreadDef(Sensor, StartSensorTask, osPriorityNormal, 0, 2048);
  8001114:	4b19      	ldr	r3, [pc, #100]	; (800117c <main+0x110>)
  8001116:	f107 0420 	add.w	r4, r7, #32
  800111a:	461d      	mov	r5, r3

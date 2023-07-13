@@ -167,7 +167,7 @@ int main(void)
   LEDHandle = osThreadCreate(osThread(LED), NULL);
 
   /* definition and creation of Sensor */
-  osThreadDef(Sensor, StartSensorTask, osPriorityNormal, 0, 512);
+  osThreadDef(Sensor, StartSensorTask, osPriorityNormal, 0, 2048);
   SensorHandle = osThreadCreate(osThread(Sensor), NULL);
 
   /* definition and creation of Communication */
