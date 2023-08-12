@@ -11,6 +11,16 @@ RM := rm -rf
 -include sources.mk
 -include USB_HOST/Target/subdir.mk
 -include USB_HOST/App/subdir.mk
+-include Source/TransformFunctions/subdir.mk
+-include Source/SupportFunctions/subdir.mk
+-include Source/StatisticsFunctions/subdir.mk
+-include Source/MatrixFunctions/subdir.mk
+-include Source/FilteringFunctions/subdir.mk
+-include Source/FastMathFunctions/subdir.mk
+-include Source/ControllerFunctions/subdir.mk
+-include Source/ComplexMathFunctions/subdir.mk
+-include Source/CommonTables/subdir.mk
+-include Source/BasicMathFunctions/subdir.mk
 -include Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/subdir.mk
 -include Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F/subdir.mk
 -include Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/subdir.mk

@@ -31,6 +31,16 @@ Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS \
 Middlewares/Third_Party/FreeRTOS/Source \
 Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F \
 Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang \
+Source/BasicMathFunctions \
+Source/CommonTables \
+Source/ComplexMathFunctions \
+Source/ControllerFunctions \
+Source/FastMathFunctions \
+Source/FilteringFunctions \
+Source/MatrixFunctions \
+Source/StatisticsFunctions \
+Source/SupportFunctions \
+Source/TransformFunctions \
 USB_HOST/App \
 USB_HOST/Target \
 

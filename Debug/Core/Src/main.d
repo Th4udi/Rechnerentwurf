@@ -55,7 +55,11 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h \
  ../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h \
  ../USB_HOST/App/usb_host.h ../Core/Inc/my_UART.h ../Core/Inc/my_SPI.h \
- ../Core/Inc/my_I2C.h
+ ../Core/Inc/my_I2C.h \
+ C:/Users/Basti/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.1/Drivers/CMSIS/DSP/Include/arm_math.h \
+ C:/Users/Basti/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.1/Drivers/CMSIS/DSP/Include/arm_const_structs.h \
+ C:/Users/Basti/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.1/Drivers/CMSIS/DSP/Include/arm_math.h \
+ C:/Users/Basti/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.1/Drivers/CMSIS/DSP/Include/arm_common_tables.h
 ../Core/Inc/main.h:
 ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h:
 ../Core/Inc/stm32f4xx_hal_conf.h:
@@ -116,3 +120,7 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Core/Inc/my_UART.h:
 ../Core/Inc/my_SPI.h:
 ../Core/Inc/my_I2C.h:
+C:/Users/Basti/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.1/Drivers/CMSIS/DSP/Include/arm_math.h:
+C:/Users/Basti/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.1/Drivers/CMSIS/DSP/Include/arm_const_structs.h:
+C:/Users/Basti/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.1/Drivers/CMSIS/DSP/Include/arm_math.h:
+C:/Users/Basti/STM32Cube/Repository/STM32Cube_FW_F4_V1.27.1/Drivers/CMSIS/DSP/Include/arm_common_tables.h:

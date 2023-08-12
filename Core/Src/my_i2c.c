@@ -62,10 +62,10 @@ uint8_t INI_MPU9250A_Accelerometer(){
 }
 
 
-uint16_t I2C_get_Accel(char axis){
-	static uint8_t accel_H;
-	static uint8_t accel_L;
-	uint16_t accel;
+int16_t I2C_get_Accel(char axis){
+	static int8_t accel_H;
+	static int8_t accel_L;
+	int16_t accel;
 
 	if(axis == 'X'){
 		accel_H = send_and_receive_I2C(MPU9250A_ADRESS,ACCEL_XOUT_H);
