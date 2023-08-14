@@ -22,6 +22,6 @@ uint8_t write_register_I2C(uint16_t device_adress, uint8_t register_adress, uint
 float I2C_get_Temp_deg();
 int16_t I2C_get_Accel(char axis);
 uint8_t INI_MPU9250A_Accelerometer();
-void I2C_get_Frequenz();
+float I2C_get_Freq();
 
 #endif /* INC_MY_I2C_H_ */

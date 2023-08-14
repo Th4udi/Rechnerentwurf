@@ -80,9 +80,14 @@ void switch_UART_LED() {
 
 void show_Temp_deg_on_call(float Temp_deg){
 	char tx_buffer[TX_BUFFER_SIZE];
-	sprintf(tx_buffer, "Temp_deg: %.2f\n", Temp_deg);
+	sprintf(tx_buffer, "Temperatur in Grad: %.2f\n", Temp_deg);
 	HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
 }
 
+void show_Freq_on_call(float freq){
+	char tx_buffer[TX_BUFFER_SIZE];
+	sprintf(tx_buffer, "Frequenz in Hz: %.2f\n", freq);
+	HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
+}
 
 

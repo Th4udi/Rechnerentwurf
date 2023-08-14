@@ -26,5 +26,6 @@
 void clear_RX_buffer(uint8_t *p_rx_buffer);
 void switch_UART_LED();
 void show_Temp_deg_on_call(float Temp_deg);
+void show_Freq_on_call(float freq);
 
 #endif /* INC_MY_UART_H_ */

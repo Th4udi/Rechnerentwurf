@@ -15,4 +15,6 @@
 
 uint8_t send_and_receive_SPI(uint8_t register_adress);
 float SPI_get_Temp_deg();
+int16_t SPI_get_Accel(char axis);
+float SPI_get_Freq();
 #endif /* INC_MY_SPI_H_ */

@@ -7,8 +7,12 @@
 #include "my_i2c.h"
 #include "my_SPI.h"
 #include "main.h"
+#include "arm_math.h"
+#include "arm_const_structs.h"
+#include "cmsis_os.h"
 
 extern I2C_HandleTypeDef hi2c2;
+extern arm_rfft_fast_instance_f32 fft_Handler;
 
 /*
  * receive data via I2C
@@ -84,10 +88,40 @@ int16_t I2C_get_Accel(char axis){
 	return accel;
 }
 
-void I2C_get_Frequenz(){
+float I2C_get_Freq(){
+	TickType_t xLastWakeTime;
+	const TickType_t xFrequency = pdMS_TO_TICKS(SAMPLETIME_MS);
+	long Acc_x[NUMBOFSAMPLES];
+	long Acc_y[NUMBOFSAMPLES];
+	long Acc_z[NUMBOFSAMPLES];
+	float32_t Acc_in[NUMBOFSAMPLES];
+	float32_t Acc_out[NUMBOFSAMPLES];
 
+	  xLastWakeTime = xTaskGetTickCount();
 
+	  for(int i = 0; i < NUMBOFSAMPLES; i++){
+		  Acc_x[i] = I2C_get_Accel('X');
+		  Acc_y[i] = I2C_get_Accel('Y');
+		  Acc_z[i] = I2C_get_Accel('Z');
+		  Acc_in[i] = (Acc_x[i]+Acc_y[i]+Acc_z[i])/3;
+		  vTaskDelayUntil(&xLastWakeTime, xFrequency);
+	  }
 
+	  arm_rfft_fast_f32(&fft_Handler, Acc_in, Acc_out, 0);
+
+	  float peakVal = 0;
+	  float peakFreqHz;
+	  uint16_t freqIndex = 0;
+
+	  for(int i = 0; i < NUMBOFSAMPLES; i += 2){
+		  float curVal = sqrtf(Acc_out[i]*Acc_out[i] + Acc_out[i+1]*Acc_out[i+1]);
+		  if (curVal > peakVal && i != 0){
+			  peakVal = curVal;
+			  peakFreqHz = (freqIndex * (1000/SAMPLETIME_MS)/((float) NUMBOFSAMPLES));
+		  }
+		  freqIndex++;
+	  }
+	  return peakFreqHz;
 }
 
 
