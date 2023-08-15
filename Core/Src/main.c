@@ -687,7 +687,7 @@ static void MX_FSMC_Init(void)
 
 /* USER CODE BEGIN Header_StartLEDTask */
 /**
-  * @brief  Function implementing the LED thread.
+  * @brief  Function implementing the LED thread. Switches LED 1 to 4 on/off depending on Qvalue
   * @param  argument: Not used
   * @retval None
   */
@@ -751,7 +751,7 @@ void StartLEDTask(void const * argument)
 
 /* USER CODE BEGIN Header_StartSensorTask */
 /**
-* @brief Function implementing the Sensor thread.
+* @brief Function implementing the Sensor thread. Depending of the QValue this
 * @param argument: Not used
 * @retval None
 */
@@ -764,11 +764,15 @@ void StartSensorTask(void const * argument)
 	char tx_buffer[TX_BUFFER_SIZE];
 	float freq;
 
+	/*
+	 * Initialize MPU9250 and FFT
+	 */
 	arm_rfft_fast_init_f32(&fft_Handler, NUMBOFSAMPLES);
-
-
+#ifdef SPI_MODE
+	INI_SPI_MPU9250A_Accelerometer();
+#endif
 #ifdef I2C_MODE
-	if(INI_MPU9250A_Accelerometer()){
+	if(INI_I2C_MPU9250A_Accelerometer()){
 		 xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
 		 strcpy(tx_buffer, "Acc Ini OK \n");
 		 HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
@@ -781,39 +785,35 @@ void StartSensorTask(void const * argument)
 		 xSemaphoreGive(UARTMutexHandle);
 	}
 #endif
-
-
   /* Infinite loop */
   for(;;)
   {
 	  if(xQueueReceive(SensorQueueHandle, (void*)&QueueValue, QUEUE_TIMEOUT_MS) == pdTRUE){
 		  QueueValue &=~ (0b11111111111111110000000000000000);
+
+		  /*
+		   * GETTEMP
+		   * read temperature value from MPU9250 and print via UART
+		   */
 		  if(QueueValue == 1){
 
 #ifdef SPI_MODE
 			  Temp_deg = SPI_get_Temp_deg();
 #endif
-
 #ifdef I2C_MODE
 			  Temp_deg = I2C_get_Temp_deg();
-
-			  /*
-			  if(write_register_I2C(MPU9250A_ADRESS, ACCEL_CONFIG, ACC_CONFIG_8G)){
-				  strcpy(tx_buffer, "write register failed");
-			  }
-			  else{
-				  strcpy(tx_buffer, "write register ok");
-			  }
-			  */
 #endif
+
 			  xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
 			  show_Temp_deg_on_call(Temp_deg);
-			  //HAL_UART_Transmit(&huart2, (uint8_t *)tx_buffer, strlen(tx_buffer), UART_TX_TIMEOUT_MS);
 			  xSemaphoreGive(UARTMutexHandle);
 			  QueueValue = 0;
 		  }
 
-//Begin Frequenz
+		  /*
+		   * GETFREQUENZ
+		   * read acceleration values from MPU9250, FFT, get and print dominant frequency via UART
+		   */
 		  else if(QueueValue == 2){
 
 #ifdef SPI_MODE
@@ -834,9 +834,10 @@ void StartSensorTask(void const * argument)
   /* USER CODE END StartSensorTask */
 }
 
+
 /* USER CODE BEGIN Header_StartCommunicationTask */
 /**
-* @brief Function implementing the Communication thread.
+* @brief Function implementing the Communication thread. Used to receive commands via UART and set QValue for other tasks depending on the detected command.
 * @param argument: Not used
 * @retval None
 */
@@ -851,11 +852,12 @@ void StartCommunicationTask(void const * argument)
 	uint8_t UART_counter = 0;
 	uint8_t string_end = 0;
 
-	//memset(rx_buffer, '0', MAX_MESSAGE_LENGTH);
-
   /* Infinite loop */
   for(;;)
   {
+	  /*
+	   * receive UART and save all characters after an 'A'
+	   */
 	  xSemaphoreTake(UARTMutexHandle, portMAX_DELAY);
 	  while(HAL_UART_Receive(&huart2,(uint8_t *) Character, RX_BUFFER_SIZE, UART_TIMEOUT_MS) != HAL_TIMEOUT && string_end == 0){
 		  if(Character[0] == 'A' || rx_buffer[0] == 'A'){
@@ -872,6 +874,9 @@ void StartCommunicationTask(void const * argument)
 	  }
 	  xSemaphoreGive(UARTMutexHandle);
 
+	  /*
+	   * look for commands in UART stream AT+GETTEMP , AT+GETFREQU , AT+LEDx ein/aus and set QueueValue
+	   */
 	  if(string_end == 1){
 		  if(strstr(rx_buffer, GET_TEMP_COMMAND) != NULL){
 			  QueueValue = 1;
@@ -881,6 +886,7 @@ void StartCommunicationTask(void const * argument)
 			  QueueValue = 2;
 			  xQueueSend(SensorQueueHandle, (void*) &QueueValue, 0);
 		  }
+
 		  /*
 		   * switch LED's
 		   * QueueValue:

@@ -1,4 +1,5 @@
-my_SPI.c:32:9:send_and_receive_SPI	1
-my_SPI.c:44:7:SPI_get_Temp_deg	1
-my_SPI.c:59:9:SPI_get_Accel	4
-my_SPI.c:82:7:SPI_get_Freq	5
+my_SPI.c:30:9:send_and_receive_SPI	1
+my_SPI.c:46:7:SPI_get_Temp_deg	1
+my_SPI.c:66:6:INI_SPI_MPU9250A_Accelerometer	1
+my_SPI.c:82:9:SPI_get_Accel	4
+my_SPI.c:112:7:SPI_get_Freq	5

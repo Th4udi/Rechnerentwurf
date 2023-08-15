@@ -1,4 +1,5 @@
-../Core/Src/my_SPI.c:32:9:send_and_receive_SPI	24	static
-../Core/Src/my_SPI.c:44:7:SPI_get_Temp_deg	16	static
-../Core/Src/my_SPI.c:59:9:SPI_get_Accel	24	static
-../Core/Src/my_SPI.c:82:7:SPI_get_Freq	10280	static
+../Core/Src/my_SPI.c:30:9:send_and_receive_SPI	24	static
+../Core/Src/my_SPI.c:46:7:SPI_get_Temp_deg	16	static
+../Core/Src/my_SPI.c:66:6:INI_SPI_MPU9250A_Accelerometer	16	static
+../Core/Src/my_SPI.c:82:9:SPI_get_Accel	24	static
+../Core/Src/my_SPI.c:112:7:SPI_get_Freq	10280	static

@@ -17,12 +17,10 @@ extern arm_rfft_fast_instance_f32 fft_Handler;
 /*
  * receive data via I2C
  * send device adress and register adress --> receive register data
- *
  * @param device adress
  * @param register adress
  * @return register data
  */
-
 uint8_t send_and_receive_I2C(uint16_t device_adress, uint8_t register_adress){
 	uint8_t i2c_data;
 	device_adress = device_adress << 1;
@@ -38,6 +36,14 @@ uint8_t send_and_receive_I2C(uint16_t device_adress, uint8_t register_adress){
 	return HAL_ERROR;
 }
 
+/*
+ * write data to register via I2C
+ * send device adress, register adress & data
+ * @param device adress
+ * @param register adress
+ * @param data/register setting
+ * @return HAL_STATUS
+ */
 uint8_t write_register_I2C(uint16_t device_adress, uint8_t register_adress, uint8_t setting){
 	uint8_t i2c_data;
 	device_adress = device_adress << 1;
@@ -56,7 +62,12 @@ uint8_t write_register_I2C(uint16_t device_adress, uint8_t register_adress, uint
 	return HAL_ERROR;
 }
 
-uint8_t INI_MPU9250A_Accelerometer(){
+/*
+ * MPU9250 accelerometer ini
+ * +- 8g, low pass filter 20Hz bandwidth
+ * @return 1 - ini ok; 0 - ini failed
+ */
+uint8_t INI_I2C_MPU9250A_Accelerometer(){
 	if(write_register_I2C(MPU9250A_ADRESS, ACCEL_CONFIG, ACC_CONFIG_8G) == 0){
 		if(write_register_I2C(MPU9250A_ADRESS, ACCEL_CONFIG, ACC_CONFIG_BW_20HZ) == 0){
 			return 1;
@@ -65,7 +76,11 @@ uint8_t INI_MPU9250A_Accelerometer(){
 	return 0;
 }
 
-
+/*
+ * read accelerometer value from selected axis
+ * @param axis X , Y , Z
+ * @return accelerometer value
+ */
 int16_t I2C_get_Accel(char axis){
 	static int8_t accel_H;
 	static int8_t accel_L;
@@ -88,6 +103,14 @@ int16_t I2C_get_Accel(char axis){
 	return accel;
 }
 
+/*
+ * calculate dominant frequency
+ * read X, Y, Z accelerometer values 512 times
+ * calculate average of the 3 axis
+ * do FFT (real, float32)
+ * search for most significant frequency component
+ * @return dominant frequency in Hz
+ */
 float I2C_get_Freq(){
 	TickType_t xLastWakeTime;
 	const TickType_t xFrequency = pdMS_TO_TICKS(SAMPLETIME_MS);
@@ -124,7 +147,10 @@ float I2C_get_Freq(){
 	  return peakFreqHz;
 }
 
-
+/*
+ * read temperature register values and calculate temperature in degC
+ * @return temperature in degC
+ */
 float I2C_get_Temp_deg(){
 	static uint8_t temp_deg_H;
 	static uint8_t temp_deg_L;

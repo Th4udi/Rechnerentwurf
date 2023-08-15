@@ -13,6 +13,7 @@
 #include "arm_math.h"
 #include "arm_const_structs.h"
 #include "cmsis_os.h"
+#include "my_i2c.h"
 
 extern UART_HandleTypeDef huart2;
 extern SPI_HandleTypeDef hspi1;
@@ -21,14 +22,11 @@ extern arm_rfft_fast_instance_f32 fft_Handler;
 
 /**
   * @brief Sends a SPI message with a register address and receives a response
-  *
   * This function sends a SPI message with the specified register address and receives
   * a response. The function sets the chip select (CS) pin low.
-  *
   * @param register_address The register address to send over SPI
   * @return The response received over SPI
   */
-
 uint8_t send_and_receive_SPI(uint8_t register_adress){
 	uint8_t spi_data;
 
@@ -41,6 +39,10 @@ uint8_t send_and_receive_SPI(uint8_t register_adress){
 	return spi_data;
 }
 
+/*
+ * read temperature register values and calculate temperature in degC
+ * @return temperature in degC
+ */
 float SPI_get_Temp_deg(){
 	static uint8_t temp_deg_H;
 	static uint8_t temp_deg_L;
@@ -56,8 +58,28 @@ float SPI_get_Temp_deg(){
 	return temp_deg;
 }
 
-int16_t SPI_get_Accel(char axis){
+/*
+ * MPU9250 accelerometer ini
+ * +- 8g, low pass filter 20Hz bandwidth
+ * @return 1 - ini ok; 0 - ini failed
+ */
+void INI_SPI_MPU9250A_Accelerometer(){
+	HAL_GPIO_WritePin(SW_CS1_SPI_GPIO_Port, SW_CS1_SPI_Pin, GPIO_PIN_RESET);
+	uint8_t register_adress = ACCEL_CONFIG & ~(1<<7);
+	HAL_SPI_Transmit(&hspi1, &register_adress, SPI_SIZE_BYTE, SPI_TIMEOUT_MS);
+	register_adress = ACC_CONFIG_8G;
+	HAL_SPI_Transmit(&hspi1, &register_adress , SPI_SIZE_BYTE, SPI_TIMEOUT_MS);
+	register_adress = ACC_CONFIG_BW_20HZ;
+	HAL_SPI_Transmit(&hspi1, &register_adress, SPI_SIZE_BYTE, SPI_TIMEOUT_MS);
+	HAL_GPIO_WritePin(SW_CS1_SPI_GPIO_Port, SW_CS1_SPI_Pin, GPIO_PIN_SET);
+}
 
+/*
+ * read accelerometer value from selected axis
+ * @param axis X , Y , Z
+ * @return accelerometer value
+ */
+int16_t SPI_get_Accel(char axis){
 	static int8_t accel_H;
 	static int8_t accel_L;
 	int16_t accel;
@@ -79,6 +101,14 @@ int16_t SPI_get_Accel(char axis){
 	return accel;
 }
 
+/*
+ * calculate dominant frequency
+ * read X, Y, Z accelerometer values 512 times
+ * calculate average of the 3 axis
+ * do FFT (real, float32)
+ * search for most significant frequency component
+ * @return dominant frequency in Hz
+ */
 float SPI_get_Freq(){
 	TickType_t xLastWakeTime;
 	const TickType_t xFrequency = pdMS_TO_TICKS(SAMPLETIME_MS);

@@ -1,6 +1,6 @@
-../Core/Src/my_i2c.c:26:9:send_and_receive_I2C	32	static
-../Core/Src/my_i2c.c:41:9:write_register_I2C	40	static
-../Core/Src/my_i2c.c:59:9:INI_MPU9250A_Accelerometer	8	static
-../Core/Src/my_i2c.c:69:9:I2C_get_Accel	24	static
-../Core/Src/my_i2c.c:91:7:I2C_get_Freq	10280	static
-../Core/Src/my_i2c.c:128:7:I2C_get_Temp_deg	16	static
+../Core/Src/my_i2c.c:24:9:send_and_receive_I2C	32	static
+../Core/Src/my_i2c.c:47:9:write_register_I2C	40	static
+../Core/Src/my_i2c.c:70:9:INI_I2C_MPU9250A_Accelerometer	8	static
+../Core/Src/my_i2c.c:84:9:I2C_get_Accel	24	static
+../Core/Src/my_i2c.c:114:7:I2C_get_Freq	10280	static
+../Core/Src/my_i2c.c:154:7:I2C_get_Temp_deg	16	static
