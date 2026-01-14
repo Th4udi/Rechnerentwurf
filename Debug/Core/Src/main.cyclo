@@ -9,7 +9,7 @@ main.c:439:13:MX_USART2_UART_Init	2
 main.c:472:13:MX_GPIO_Init	1
 main.c:631:13:MX_FSMC_Init	2
 main.c:695:6:StartLEDTask	10
-main.c:759:6:StartSensorTask	4
+main.c:759:6:StartSensorTask	5
 main.c:845:6:StartCommunicationTask	20
 main.c:955:6:HAL_TIM_PeriodElapsedCallback	2
 main.c:972:6:Error_Handler	1
